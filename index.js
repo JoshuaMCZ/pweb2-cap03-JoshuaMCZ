@@ -16,8 +16,12 @@ const PORT = process.env.PORT || 3000;
  const server = http.createServer((req, res) => {
 
     if (req.method === "GET" && req.url === "/") {
-        res.writeHeader(200, {'content-type' : 'text-html'});
+        res.writeHeader(200, {'content-type' : 'text/html'});
         res.end("Olá, Mundo!")
+    }
+    else if (req.method === "GET" && req.url === "/sobre") {
+        res.writeHeader(200, {'content-type' : 'text/html'})
+        res.end("<h1>Sobre</h1>")
     }
 });
 
