@@ -28,6 +28,17 @@ const PORT = process.env.PORT || 3000;
         res.writeHead(200, {"content-type" : "text/html"});
         res.end(`Olá, ${nome}!`);
     }
+    else if (req.method === "POST" && req.url === "/echo") {
+        let body = "";
+        req.on("data", (chunk) => {
+            body += chunk
+            }
+        )
+        req.on("end", () => {
+            res.writeHead(200, {"content-type" : "text/html"})
+            res.end(body);
+        })
+    }
 });
 
 server.listen(PORT, () => console.log(`Servidor em http://localhost:${PORT}`));
