@@ -17,11 +17,16 @@ const PORT = process.env.PORT || 3000;
 
     if (req.method === "GET" && req.url === "/") {
         res.writeHeader(200, {'content-type' : 'text/html'});
-        res.end("Olá, Mundo!")
+        res.end("Olá, Mundo!");
     }
     else if (req.method === "GET" && req.url === "/sobre") {
-        res.writeHeader(200, {'content-type' : 'text/html'})
-        res.end("<h1>Sobre</h1>")
+        res.writeHeader(200, {'content-type' : 'text/html'});
+        res.end("<h1>Sobre</h1>");
+    }
+    else if (req.method === "GET" && req.url.startsWith("/saudacao/")) {
+        const nome = req.url.split("/")[2];
+        res.writeHead(200, {"content-type" : "text/html"});
+        res.end(`Olá, ${nome}!`);
     }
 });
 
